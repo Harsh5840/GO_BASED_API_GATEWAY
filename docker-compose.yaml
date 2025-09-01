@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+  backend:
+    image: hashicorp/http-echo
+    command: ["-text=hello from backend"]
+    ports:
+      - "9090:5678"
+  gateway:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+      - backend

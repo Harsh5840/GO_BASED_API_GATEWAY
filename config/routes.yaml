@@ -1,0 +1,3 @@
+routes:
+  - path: /api
+    backend: http://localhost:9090
